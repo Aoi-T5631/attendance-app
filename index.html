@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欠席・遅刻入力フォーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1> 欠席・遅刻入力</h1>
+
+    <div class="form-group">
+      <label for="name">名前 <span class="required">必須</span></label>
+      <input type="text" id="name" placeholder="例：阪大太郎">
+    </div>
+
+    <div class="form-group">
+      <label>日付を選んでください（複数選択可）</label>
+      <div class="legend">
+        <span class="legend-absent">■ 欠席</span>
+        <span class="legend-late">■ 遅刻</span>
+      </div>
+      <div class="calendar-header">
+  <button class="month-btn" id="prevMonth">＜</button>
+  <span id="monthLabel"></span>
+  <button class="month-btn" id="nextMonth">＞</button>
+</div>
+      <div class="calendar" id="calendar"></div>
+    </div>
+
+    <div class="form-group">
+      <label>選択した日程</label>
+      <p id="selectedDates" class="selected-dates">まだ選択されていません</p>
+    </div>
+
+    <div class="form-group">
+      <label for="note">備考（任意）</label>
+      <textarea id="note" placeholder="例：木曜日は毎週５限後参加です"></textarea>
+    </div>
+
+    <button id="submitBtn">送信する</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- ポップアップ -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup">
+      <p id="popupDate"></p>
+      <button class="popup-btn absent" id="btnAbsent">❌ 欠席</button>
+      <button class="popup-btn late" id="btnLate">⏰ 遅刻・早退</button>
+      <button class="popup-btn cancel" id="btnCancel">キャンセル</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
